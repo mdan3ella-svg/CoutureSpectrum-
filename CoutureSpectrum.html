@@ -1,0 +1,626 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spectrum Couture - 2026 Trendy Color Lab</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    .brand-font { font-family: 'Syncopate', sans-serif; }
+    .body-font { font-family: 'Inter', sans-serif; }
+    
+    body { background-color: #050507; color: white; margin: 0; }
+    
+    .grain-bg { 
+      position: fixed; inset: 0px; z-index: -3; 
+      background: radial-gradient(900px 600px at 85% -10%, rgba(199, 164, 108, 0.22), transparent 60%), 
+                  radial-gradient(700px 500px at 15% 110%, rgba(255, 90, 0, 0.14), transparent 60%), 
+                  radial-gradient(1000px 800px, rgba(199, 164, 108, 0.08), transparent 70%), 
+                  rgb(5, 5, 7); 
+    }
+    .grain { 
+      position: fixed; inset: 0px; z-index: -2; pointer-events: none; opacity: 0.18; 
+      mix-blend-mode: soft-light; 
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); 
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .animate-slide-in { animation: slideIn 0.4s ease-out forwards; }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+    ::-webkit-scrollbar-thumb { background: rgba(199, 164, 108, 0.3); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(199, 164, 108, 0.6); }
+
+    /* Hide scrollbar for nav */
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="body-font">
+
+  <div class="grain-bg"></div>
+  <div class="grain"></div>
+
+  <div class="min-h-screen flex flex-col md:flex-row relative overflow-hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-white/10 bg-black/40 backdrop-blur-xl p-6 flex flex-col z-20 sticky top-0 md:h-screen shadow-2xl">
+      <div class="mb-8 mt-2">
+        <h1 class="text-2xl font-bold brand-font tracking-widest leading-tight text-transparent bg-clip-text bg-gradient-to-br from-[#FF5A00] via-[#C7A46C] to-[#FFF3E0]">
+          SPECTRUM<br/>COUTURE
+        </h1>
+        <div class="flex items-center gap-2 mt-3">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C7A46C]"></i>
+          <p class="text-xs text-[#C7A46C] uppercase tracking-[0.3em] font-medium">2026 Color Lab</p>
+        </div>
+      </div>
+      
+      <nav class="flex md:flex-col gap-3 overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
+        <button onclick="setTab('lab')" id="nav-lab" class="nav-btn flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 w-full text-left group">
+          <i data-lucide="sliders" class="w-[18px] h-[18px] icon-base"></i>
+          <span class="uppercase tracking-widest text-[11px] font-bold">The Lab</span>
+        </button>
+        <button onclick="setTab('trends')" id="nav-trends" class="nav-btn flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 w-full text-left group">
+          <i data-lucide="palette" class="w-[18px] h-[18px] icon-base"></i>
+          <span class="uppercase tracking-widest text-[11px] font-bold">2026 Trends</span>
+        </button>
+        <button onclick="setTab('collection')" id="nav-collection" class="nav-btn flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 w-full text-left group">
+          <i data-lucide="bookmark" class="w-[18px] h-[18px] icon-base"></i>
+          <span class="uppercase tracking-widest text-[11px] font-bold">Collection</span>
+        </button>
+      </nav>
+
+      <div class="hidden md:block mt-auto pb-4">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 text-xs text-white/40 leading-relaxed font-light">
+          Spectrum Couture Intelligence Engine v2.0 <br/> Forecasting chromatic aesthetics for tomorrow's fashion landscape.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 md:p-12 overflow-y-auto h-screen z-10 scroll-smooth">
+      
+      <!-- THE LAB TAB -->
+      <section id="section-lab" class="animate-fade-in max-w-6xl mx-auto pb-20 hidden">
+        <header class="mb-10 flex justify-between items-end">
+          <div>
+            <h2 class="text-3xl md:text-4xl brand-font font-light tracking-wide mb-2">Chromatic Generator</h2>
+            <p class="text-white/50 font-light">Synthesize bespoke hues for your next collection.</p>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-md shadow-2xl">
+              <div class="space-y-8">
+                <!-- Hue Slider -->
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center text-xs text-white/70 uppercase tracking-widest font-semibold">
+                    <label>Hue</label>
+                    <span id="hue-val" class="font-mono text-white">25°</span>
+                  </div>
+                  <input id="hue-slider" type="range" min="0" max="360" value="25" oninput="updateState('hue', this.value)" class="w-full h-3 rounded-full appearance-none cursor-pointer outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-xl [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-black" />
+                </div>
+                <!-- Saturation Slider -->
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center text-xs text-white/70 uppercase tracking-widest font-semibold">
+                    <label>Saturation</label>
+                    <span id="sat-val" class="font-mono text-white">100%</span>
+                  </div>
+                  <input id="sat-slider" type="range" min="0" max="100" value="100" oninput="updateState('sat', this.value)" class="w-full h-3 rounded-full appearance-none cursor-pointer outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-xl [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-black" />
+                </div>
+                <!-- Lightness Slider -->
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center text-xs text-white/70 uppercase tracking-widest font-semibold">
+                    <label>Lightness</label>
+                    <span id="light-val" class="font-mono text-white">50%</span>
+                  </div>
+                  <input id="light-slider" type="range" min="0" max="100" value="50" oninput="updateState('light', this.value)" class="w-full h-3 rounded-full appearance-none cursor-pointer outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-xl [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-black" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Harmonies -->
+            <div class="bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-md">
+              <h3 class="text-xs uppercase tracking-[0.2em] text-white/60 mb-6 font-semibold">Calculated Harmonies</h3>
+              <div id="harmonies-container" class="flex justify-between gap-2 flex-wrap">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Display View -->
+          <div class="lg:col-span-7 flex flex-col items-center justify-center min-h-[400px]">
+            <div id="main-color-circle" class="w-56 h-56 md:w-80 md:h-80 rounded-full relative group cursor-pointer border-4 border-white/10 transition-all duration-700 ease-out hover:scale-105" onclick="handleCopy(getActiveHex())">
+              <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50 backdrop-blur-sm rounded-full">
+                <span id="main-hex-text" class="font-mono text-3xl font-bold tracking-widest">#FF5A00</span>
+                <span class="text-xs uppercase tracking-widest mt-2 text-white/70">Click to Copy</span>
+              </div>
+            </div>
+
+            <div class="flex gap-4 mt-12">
+              <button onclick="handleCopy(getActiveHex())" class="flex items-center gap-3 px-8 py-4 bg-white/5 hover:bg-white/10 rounded-full transition-all backdrop-blur-md border border-white/10 hover:border-white/30 text-sm uppercase tracking-widest font-semibold group">
+                <i data-lucide="copy" class="w-[18px] h-[18px] text-[#C7A46C] group-hover:scale-110 transition-transform"></i> Copy Hex
+              </button>
+              <button onclick="handleSaveColor(getActiveHex())" class="flex items-center gap-3 px-8 py-4 bg-white/5 hover:bg-white/10 rounded-full transition-all backdrop-blur-md border border-white/10 hover:border-white/30 text-sm uppercase tracking-widest font-semibold group">
+                <i data-lucide="bookmark" class="w-[18px] h-[18px] text-[#FF5A00] group-hover:scale-110 transition-transform"></i> Save Hue
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Couture Blending Feature -->
+        <div class="mt-16 pt-16 border-t border-white/10">
+          <h3 class="text-2xl brand-font mb-2 font-light">Couture Blending Engine</h3>
+          <p class="text-white/50 font-light mb-8">Merge two core colors to formulate hybrid aesthetics.</p>
+          
+          <div class="bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-sm grid grid-cols-1 md:grid-cols-7 gap-6 items-center">
+            <!-- Blend 1 -->
+            <div class="md:col-span-2 flex items-center justify-between bg-black/40 p-3 rounded-2xl border border-white/10 transition-colors focus-within:border-white/30">
+              <input id="blend1-input" type="color" value="#FF5A00" oninput="updateState('blend1', this.value)" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 outline-none [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch]:rounded-xl" />
+              <span id="blend1-text" class="font-mono font-bold pr-3 tracking-wider">#FF5A00</span>
+            </div>
+
+            <!-- Separator / Icon -->
+            <div class="md:col-span-3 flex justify-center items-center gap-4">
+              <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-white/20"></div>
+              <div class="p-3 rounded-full bg-white/5 border border-white/10">
+                <i data-lucide="droplet" class="w-5 h-5 text-white/60"></i>
+              </div>
+              <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-white/20"></div>
+            </div>
+
+            <!-- Blend 2 -->
+            <div class="md:col-span-2 flex items-center justify-between bg-black/40 p-3 rounded-2xl border border-white/10 transition-colors focus-within:border-white/30">
+              <input id="blend2-input" type="color" value="#C7A46C" oninput="updateState('blend2', this.value)" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 outline-none [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch]:rounded-xl" />
+              <span id="blend2-text" class="font-mono font-bold pr-3 tracking-wider">#C7A46C</span>
+            </div>
+
+            <!-- Result -->
+            <div class="md:col-span-7 flex justify-center mt-6">
+              <div class="flex items-center gap-6 p-4 bg-black/60 rounded-full border border-white/10 pr-8 shadow-2xl backdrop-blur-xl group cursor-pointer hover:border-white/30 transition-colors" onclick="handleCopy(getBlendResult())">
+                <div id="blend-result-bg" class="w-14 h-14 rounded-full border-2 border-white/20"></div>
+                <div class="flex flex-col">
+                  <span class="text-[10px] uppercase tracking-widest text-white/50 mb-1">Hybrid Result</span>
+                  <span id="blend-result-text" class="font-mono text-xl font-bold tracking-widest">#E37F36</span>
+                </div>
+                <div class="ml-4 p-3 bg-white/5 rounded-full group-hover:bg-white/10 transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4 text-[#C7A46C]"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2026 TRENDS TAB -->
+      <section id="section-trends" class="animate-fade-in max-w-6xl mx-auto pb-20 hidden">
+        <header class="mb-12">
+          <h2 class="text-3xl md:text-4xl brand-font font-light tracking-wide mb-3">Forecasting 2026</h2>
+          <p class="text-white/50 font-light max-w-2xl leading-relaxed">Curated palettes extracted from global design signals. Ready to be integrated into your next groundbreaking collection.</p>
+        </header>
+        <div id="trends-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+      <!-- COLLECTION TAB -->
+      <section id="section-collection" class="animate-fade-in max-w-6xl mx-auto pb-20 hidden">
+        <header class="mb-12">
+          <h2 class="text-3xl md:text-4xl brand-font font-light tracking-wide mb-3">Your Archive</h2>
+          <p class="text-white/50 font-light">Saved chromatic discoveries and bespoke blends.</p>
+        </header>
+        <div id="collection-container">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed bottom-8 right-8 z-50 transition-all duration-500 transform translate-y-10 opacity-0 pointer-events-none">
+      <div class="bg-black/80 backdrop-blur-xl border border-white/20 px-6 py-4 rounded-full flex items-center gap-4 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+        <div class="p-1.5 bg-[#C7A46C]/20 rounded-full">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-[#C7A46C]"></i>
+        </div>
+        <span id="toast-msg" class="font-light tracking-wide text-sm body-font">Message</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data & State ---
+    const TRENDS = [
+      { id: 't1', name: 'Cyber Amber', colors: ['#FF5A00', '#C7A46C', '#8A3B12', '#FFF3E0'] },
+      { id: 't2', name: 'Digital Lavender', colors: ['#E8DFF5', '#9B72CF', '#4B2C75', '#FCE4EC'] },
+      { id: 't3', name: 'Neo-Botanic', colors: ['#88D49E', '#1A4329', '#3D8C5A', '#F2FCE8'] },
+      { id: 't4', name: 'Martian Rust', colors: ['#B84A28', '#E67E53', '#F2C8B1', '#4A1C0E'] },
+      { id: 't5', name: 'Void Obsidian', colors: ['#050507', '#2C2C35', '#6B6B7A', '#C2C2CB'] },
+      { id: 't6', name: 'Solar Flare', colors: ['#FFD700', '#FF8C00', '#FF0000', '#8B0000'] }
+    ];
+
+    const state = {
+      activeTab: 'lab',
+      hue: 25, sat: 100, light: 50,
+      blend1: '#FF5A00', blend2: '#C7A46C',
+      savedColors: ['#C7A46C', '#FF5A00'],
+      savedPalettes: [TRENDS[0]]
+    };
+
+    let toastTimeout;
+
+    // --- Color Utility Functions ---
+    const hslToHex = (h, s, l) => {
+      l /= 100;
+      const a = s * Math.min(l, 1 - l) / 100;
+      const f = n => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
+    };
+
+    const hexToHsl = (H) => {
+      let r = 0, g = 0, b = 0;
+      if (H.length === 4) {
+        r = parseInt("0x" + H[1] + H[1]);
+        g = parseInt("0x" + H[2] + H[2]);
+        b = parseInt("0x" + H[3] + H[3]);
+      } else if (H.length === 7) {
+        r = parseInt("0x" + H[1] + H[2]);
+        g = parseInt("0x" + H[3] + H[4]);
+        b = parseInt("0x" + H[5] + H[6]);
+      }
+      r /= 255; g /= 255; b /= 255;
+      let cmin = Math.min(r,g,b), cmax = Math.max(r,g,b), delta = cmax - cmin, h = 0, s = 0, l = 0;
+      if (delta === 0) h = 0;
+      else if (cmax === r) h = ((g - b) / delta) % 6;
+      else if (cmax === g) h = (b - r) / delta + 2;
+      else h = (r - g) / delta + 4;
+      h = Math.round(h * 60);
+      if (h < 0) h += 360;
+      l = (cmax + cmin) / 2;
+      s = delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
+      s = +(s * 100).toFixed(1);
+      l = +(l * 100).toFixed(1);
+      return { h, s, l };
+    };
+
+    const getHarmonies = (h, s, l) => ({
+      complementary: hslToHex((h + 180) % 360, s, l),
+      analogous1: hslToHex((h + 30) % 360, s, l),
+      analogous2: hslToHex((h + 330) % 360, s, l),
+      triadic1: hslToHex((h + 120) % 360, s, l),
+      triadic2: hslToHex((h + 240) % 360, s, l),
+    });
+
+    const mixColors = (c1, c2, weight = 0.5) => {
+      const d2h = (d) => d.toString(16).padStart(2, '0');
+      const h2d = (h) => parseInt(h, 16);
+      const r1 = h2d(c1.substring(1, 3)), g1 = h2d(c1.substring(3, 5)), b1 = h2d(c1.substring(5, 7));
+      const r2 = h2d(c2.substring(1, 3)), g2 = h2d(c2.substring(3, 5)), b2 = h2d(c2.substring(5, 7));
+      const r = Math.round(r1 * weight + r2 * (1 - weight));
+      const g = Math.round(g1 * weight + g2 * (1 - weight));
+      const b = Math.round(b1 * weight + b2 * (1 - weight));
+      return `#${d2h(r)}${d2h(g)}${d2h(b)}`.toUpperCase();
+    };
+
+    const getActiveHex = () => hslToHex(state.hue, state.sat, state.light);
+    const getBlendResult = () => mixColors(state.blend1, state.blend2);
+
+    // --- Action Handlers ---
+    window.setTab = (tabId) => {
+      state.activeTab = tabId;
+      updateUI();
+    };
+
+    window.updateState = (key, value) => {
+      state[key] = key === 'blend1' || key === 'blend2' ? value.toUpperCase() : Number(value);
+      updateUI();
+    };
+
+    window.setActiveColorFromHex = (hex) => {
+      const { h, s, l } = hexToHsl(hex);
+      state.hue = h;
+      state.sat = s;
+      state.light = l;
+      // Update DOM values to stay in sync
+      document.getElementById('hue-slider').value = h;
+      document.getElementById('sat-slider').value = s;
+      document.getElementById('light-slider').value = l;
+      updateUI();
+    };
+
+    window.handleCopy = (text) => {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${text} to clipboard`);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textArea);
+    };
+
+    window.handleSaveColor = (hex) => {
+      if (!state.savedColors.includes(hex)) {
+        state.savedColors.push(hex);
+        showToast(`Saved ${hex} to collection`);
+      } else {
+        showToast(`${hex} is already in your collection`);
+      }
+    };
+
+    window.handleSavePaletteById = (id) => {
+      const palette = TRENDS.find(t => t.id === id);
+      if (!state.savedPalettes.find(p => p.id === palette.id)) {
+        state.savedPalettes.push(palette);
+        showToast(`Saved ${palette.name} palette`);
+      } else {
+        showToast(`${palette.name} is already saved`);
+      }
+    };
+
+    const showToast = (msg) => {
+      const container = document.getElementById('toast-container');
+      document.getElementById('toast-msg').innerText = msg;
+      
+      container.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+      container.classList.add('translate-y-0', 'opacity-100');
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        container.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+        container.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    };
+
+    // --- Rendering Logic ---
+    const updateNavigation = () => {
+      ['lab', 'trends', 'collection'].forEach(tab => {
+        const btn = document.getElementById(`nav-${tab}`);
+        const icon = btn.querySelector('.icon-base');
+        
+        if (state.activeTab === tab) {
+          btn.className = "nav-btn flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 w-full text-left group bg-gradient-to-r from-[#C7A46C]/20 to-transparent border-l-4 border-[#C7A46C] text-white shadow-[inset_0_0_20px_rgba(199,164,108,0.05)]";
+          icon.classList.add('text-[#C7A46C]');
+          icon.classList.remove('group-hover:text-white/80');
+        } else {
+          btn.className = "nav-btn flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 w-full text-left group text-white/50 hover:text-white hover:bg-white/5 border-l-4 border-transparent";
+          icon.classList.remove('text-[#C7A46C]');
+          icon.classList.add('group-hover:text-white/80');
+        }
+      });
+
+      document.getElementById('section-lab').classList.toggle('hidden', state.activeTab !== 'lab');
+      document.getElementById('section-trends').classList.toggle('hidden', state.activeTab !== 'trends');
+      document.getElementById('section-collection').classList.toggle('hidden', state.activeTab !== 'collection');
+    };
+
+    const renderLab = () => {
+      const activeHex = getActiveHex();
+      
+      // Sliders Text
+      document.getElementById('hue-val').innerText = `${state.hue}°`;
+      document.getElementById('sat-val').innerText = `${state.sat}%`;
+      document.getElementById('light-val').innerText = `${state.light}%`;
+
+      // Sliders Backgrounds
+      document.getElementById('hue-slider').style.background = `linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)`;
+      document.getElementById('sat-slider').style.background = `linear-gradient(to right, hsl(${state.hue}, 0%, ${state.light}%), hsl(${state.hue}, 100%, ${state.light}%))`;
+      document.getElementById('light-slider').style.background = `linear-gradient(to right, #000, hsl(${state.hue}, ${state.sat}%, 50%), #fff)`;
+
+      // Main Circle View
+      const mainCircle = document.getElementById('main-color-circle');
+      mainCircle.style.backgroundColor = activeHex;
+      mainCircle.style.boxShadow = `0 0 120px ${activeHex}50, inset 0 0 60px rgba(0,0,0,0.3)`;
+      document.getElementById('main-hex-text').innerText = activeHex;
+
+      // Calculate & Render Harmonies
+      const harmonies = getHarmonies(state.hue, state.sat, state.light);
+      let harmoniesHTML = '';
+      Object.entries(harmonies).forEach(([name, hex], i) => {
+        const title = name.replace(/[0-9]/g, '');
+        harmoniesHTML += `
+          <div class="flex flex-col items-center gap-3 group" style="animation-delay: ${i * 100}ms">
+            <div 
+              class="w-12 h-12 md:w-14 md:h-14 rounded-2xl shadow-xl border border-white/20 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(0,0,0,0.5)]"
+              style="background-color: ${hex}"
+              onclick="setActiveColorFromHex('${hex}'); showToast('Loaded ${title} harmony')"
+            ></div>
+            <span class="text-[9px] uppercase tracking-widest text-white/40 group-hover:text-white transition-colors">
+              ${title}
+            </span>
+          </div>
+        `;
+      });
+      document.getElementById('harmonies-container').innerHTML = harmoniesHTML;
+
+      // Render Blending Engine
+      const blendResult = getBlendResult();
+      document.getElementById('blend1-text').innerText = state.blend1;
+      document.getElementById('blend2-text').innerText = state.blend2;
+      document.getElementById('blend-result-bg').style.backgroundColor = blendResult;
+      document.getElementById('blend-result-text').innerText = blendResult;
+    };
+
+    const renderTrends = () => {
+      let html = '';
+      TRENDS.forEach((trend, idx) => {
+        const colorsHtml = trend.colors.map((c, i) => `
+          <div 
+            class="h-full flex-1 transition-all duration-500 ease-out relative cursor-pointer ${i === 0 ? 'rounded-l-2xl' : ''} ${i === trend.colors.length - 1 ? 'rounded-r-2xl' : ''} hover:flex-[2]" 
+            style="background-color: ${c}" 
+            onclick="handleCopy('${c}')"
+          >
+            <div class="absolute inset-0 flex items-end justify-center pb-4 opacity-0 hover:opacity-100 transition-opacity duration-300">
+              <span class="bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full text-[10px] font-mono tracking-widest shadow-xl border border-white/10 text-white">
+                ${c}
+              </span>
+            </div>
+          </div>
+        `).join('');
+
+        html += `
+          <div class="bg-white/5 rounded-[2rem] overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-500 group animate-slide-in" style="animation-delay: ${idx * 100}ms">
+            <div class="h-56 flex w-full p-2 gap-1 bg-black/20">
+              ${colorsHtml}
+            </div>
+            <div class="p-6 flex justify-between items-center bg-gradient-to-t from-black/40 to-transparent">
+              <div>
+                <h3 class="brand-font text-lg mb-1">${trend.name}</h3>
+                <p class="text-[10px] text-white/40 uppercase tracking-[0.2em] font-mono">ID: SPC-${trend.id.toUpperCase()}</p>
+              </div>
+              <button 
+                onclick="handleSavePaletteById('${trend.id}')"
+                class="p-3 bg-white/10 rounded-full hover:bg-[#C7A46C] hover:text-black transition-colors duration-300 border border-white/5"
+                title="Save Palette"
+              >
+                <i data-lucide="bookmark" class="w-[18px] h-[18px]"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('trends-container').innerHTML = html;
+    };
+
+    const renderCollection = () => {
+      const container = document.getElementById('collection-container');
+      
+      if (state.savedColors.length === 0 && state.savedPalettes.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-32 text-white/40 border border-dashed border-white/20 rounded-[3rem] bg-white/5 backdrop-blur-sm">
+            <i data-lucide="sparkles" class="w-12 h-12 mx-auto mb-6 opacity-30 text-[#C7A46C]"></i>
+            <h3 class="text-xl brand-font mb-2 text-white">Archive is Empty</h3>
+            <p class="font-light max-w-sm mx-auto">Explore The Lab or Trends to save your favorite spectrums for future access.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      if (state.savedColors.length > 0) {
+        const colorCardsHtml = state.savedColors.map(color => `
+          <div 
+            class="group relative rounded-2xl overflow-hidden aspect-square border-2 border-white/5 hover:border-white/30 hover:-translate-y-1 transition-all duration-300 shadow-lg cursor-pointer" 
+            onclick="handleCopy('${color}')"
+          >
+            <div class="absolute inset-0 transition-transform duration-500 group-hover:scale-110" style="background-color: ${color}"></div>
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
+                <i data-lucide="copy" class="w-4 h-4 mb-2 text-white/70"></i>
+                <span class="font-mono text-xs font-bold tracking-widest">${color}</span>
+            </div>
+          </div>
+        `).join('');
+
+        html += `
+          <div class="mb-16 animate-slide-in">
+            <div class="flex items-center gap-4 mb-8 border-b border-white/10 pb-4">
+              <div class="p-2 bg-[#C7A46C]/20 rounded-lg text-[#C7A46C]">
+                <i data-lucide="droplet" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl brand-font font-light tracking-wide">Saved Hues</h3>
+              <span class="ml-auto font-mono text-sm text-white/40">${state.savedColors.length} Items</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4">
+              ${colorCardsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.savedPalettes.length > 0) {
+        const palettesHtml = state.savedPalettes.map(palette => {
+          const colorBars = palette.colors.map(c => `
+            <div 
+              class="flex-1 transition-all hover:flex-[1.5] cursor-pointer relative group/color" 
+              style="background-color: ${c}"
+              onclick="handleCopy('${c}')"
+            >
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover/color:opacity-100 bg-black/40 transition-opacity">
+                <span class="font-mono text-[10px] tracking-wider font-bold text-white">${c}</span>
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="bg-white/5 p-4 rounded-3xl border border-white/10 flex flex-col gap-4">
+              <div class="flex justify-between items-center px-2">
+                <span class="brand-font text-sm">${palette.name}</span>
+              </div>
+              <div class="flex h-24 rounded-xl overflow-hidden border border-white/5">
+                ${colorBars}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        html += `
+          <div class="animate-slide-in" style="animation-delay: 150ms">
+            <div class="flex items-center gap-4 mb-8 border-b border-white/10 pb-4">
+              <div class="p-2 bg-[#FF5A00]/20 rounded-lg text-[#FF5A00]">
+                <i data-lucide="palette" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl brand-font font-light tracking-wide">Saved Palettes</h3>
+              <span class="ml-auto font-mono text-sm text-white/40">${state.savedPalettes.length} Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${palettesHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    };
+
+    const updateUI = () => {
+      updateNavigation();
+      if (state.activeTab === 'lab') renderLab();
+      if (state.activeTab === 'trends') renderTrends();
+      if (state.activeTab === 'collection') renderCollection();
+      
+      // Re-initialize dynamic icons injected via innerHTML
+      lucide.createIcons();
+    };
+
+    // --- Init ---
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      updateUI();
+    });
+  </script>
+</body>
+</html>
+
+```
